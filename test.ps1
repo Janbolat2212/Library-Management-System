@@ -15,7 +15,7 @@ $allSources = @(
     Select-Object -ExpandProperty FullName
 
 New-Item -ItemType Directory -Path $testClassesDir -Force | Out-Null
-& javac -encoding UTF-8 -d $testClassesDir $allSources
+& javac -encoding UTF-8 -cp (Join-Path $PSScriptRoot '.deps\*') -d $testClassesDir $allSources
 if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }

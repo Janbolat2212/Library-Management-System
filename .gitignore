@@ -4,3 +4,14 @@ data/
 *.log
 .idea/
 *.iml
+.secrets/
+.deps/
+target/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+work/cover-sources/
+work/*.png
+work/*.jpg
