@@ -1,0 +1,11 @@
+{
+  "duration_seconds": 60,
+  "frames": 1800,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audio_streams": 0,
+  "codec": "H.264",
+  "bytes": 18245824,
+  "decode_errors": 0
+}
