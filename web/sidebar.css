@@ -1,0 +1,32 @@
+/* Original vector mascot and restrained manga-paper sidebar. */
+aside{isolation:isolate;background:#efe8dc;border-right:1px solid #d5c9b8;padding:34px 22px 22px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c5b9a6 transparent}
+aside:before{content:'';position:absolute;inset:0 0 auto;height:210px;z-index:-1;background:radial-gradient(#a18d7526 .8px,transparent .8px) right top/5px 5px;mask-image:linear-gradient(180deg,#000,transparent);pointer-events:none}
+aside:after{content:'';position:absolute;left:22px;top:0;width:43px;height:5px;background:var(--red);border-radius:0 0 3px 3px}
+aside .brand{position:relative;padding:0 0 22px;border-bottom:1px solid #cfc1ae;flex-shrink:0}
+aside .brand>span{font-size:30px;letter-spacing:-1.8px}aside .brand small{font-size:10px;line-height:1.7;letter-spacing:1.25px;margin-top:13px;max-width:170px;color:#705b50}
+.nav-caption{font-size:10px;letter-spacing:2.2px;color:#8a7764;font-weight:700;margin:24px 11px 12px;flex-shrink:0}
+aside nav{margin:0;gap:8px;flex-shrink:0}
+aside nav button{display:flex;align-items:center;gap:11px;position:relative;min-height:49px;padding:11px 12px;border:1px solid transparent;border-radius:7px;font-size:15px;font-weight:650;color:#514740;line-height:1.35;text-align:left}
+aside nav button:not(.selected):hover{background:#e7ddce;border-color:#d7c9b5;color:#242126;transform:translateX(2px)}
+aside nav button.selected{display:flex;padding:11px 12px;color:#fff6ec;background:#bc2940;border:1px solid #751a29;box-shadow:3px 3px 0 #3c2930}
+.nav-icon{width:21px;height:21px;flex-shrink:0;opacity:.8}.selected .nav-icon{opacity:1}
+.nav-active-mark{margin-left:auto;flex-shrink:0;width:5px;height:5px;border-radius:50%;background:currentColor;visibility:hidden}.selected .nav-active-mark{visibility:visible}
+aside .sidebar-note{position:relative;margin:30px 0 24px;padding:22px 10px 18px;border:1px solid #d5c5ae;border-radius:10px;background:#faf3e5;box-shadow:3px 3px 0 #e0d3bf;flex-shrink:0;text-align:center}
+.sidebar-note:before{content:'';position:absolute;width:47px;height:14px;left:calc(50% - 24px);top:-7px;transform:rotate(-6deg);background:#d7bda2b0;border:1px solid #c5a98a55}
+.mascot-badge{position:relative;margin:0 auto 10px;width:120px;height:110px;display:grid;place-items:center}
+.mascot-badge:before{content:'';position:absolute;inset:6px 8px 0;background:#eadbc3;border-radius:50%;border:1px dashed #c1a685;transform:rotate(-16deg)}
+.mascot-badge img{width:120px;height:110px;position:relative;z-index:1;filter:drop-shadow(1px 3px 0 #cbb89966)}
+.mascot-spark{position:absolute;color:#c62d43;z-index:2;line-height:1}.spark-one{left:-1px;top:20px;font-size:21px;transform:rotate(-12deg)}.spark-two{right:-1px;bottom:16px;font-size:24px}
+.note-label{display:block;font-size:9px;letter-spacing:2px;font-weight:800;color:#9e6a51;margin:10px 0 9px}
+aside .sidebar-note p{font-size:26px;line-height:1.15;letter-spacing:-.65px;font-weight:850;margin:0 0 13px;color:#30282b}
+.sidebar-note em{font-style:normal;color:#bc2940}
+.note-line{width:28px;height:2px;transform:rotate(-5deg);background:#c62d43;margin:0 auto 12px}
+aside .sidebar-note small{font-size:11px;color:#8a7563}
+aside footer{margin-top:auto;border-top:1px solid #cfc1ae;padding:16px 2px 0;flex-shrink:0;color:#8a7867}
+.footer-label{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1.8px;font-weight:700;color:#74604f}
+.footer-label>span{color:#b24050;font-size:16px}
+aside footer p{font-size:12px;line-height:1.6;margin:6px 0 0}
+@media(min-width:761px) and (max-height:800px){aside{padding-top:25px}.nav-caption{margin-top:18px;margin-bottom:8px}aside .brand{padding-bottom:15px}aside .brand small{margin-top:8px}aside nav button,aside nav button.selected{min-height:44px;padding:9px 11px}aside .sidebar-note{margin-top:24px;margin-bottom:19px;padding-top:17px;padding-bottom:15px}.mascot-badge{width:100px;height:90px;margin-bottom:5px}.mascot-badge img{width:100px;height:90px}.note-label{margin-top:7px;font-size:8px}aside .sidebar-note p{font-size:23px;margin-bottom:10px}.note-line{margin-bottom:8px}aside footer{padding-top:12px}}
+@media(min-width:761px) and (max-width:1100px){aside{padding-left:14px;padding-right:14px}aside .brand>span{font-size:25px}aside .brand small{font-size:9px;letter-spacing:.8px}.nav-caption{font-size:9px;margin-left:9px}aside nav button,aside nav button.selected{gap:8px;padding-left:9px;padding-right:9px;font-size:14px}.nav-icon{width:19px;height:19px}.nav-active-mark{display:none}aside .sidebar-note p{font-size:23px}aside .sidebar-note small{font-size:10px}}
+@media(max-width:760px){aside{padding:17px 18px 14px;overflow:visible;background:#efe8dc;border-bottom:1px solid #d5c9b8}aside:before{height:140px}.nav-caption{display:none}aside .brand{border:0;padding:0}aside .brand>span{font-size:29px}aside .brand small{font-size:9px;max-width:none;margin-top:7px}aside nav{display:flex;margin-top:18px;gap:8px}aside nav button,aside nav button.selected{justify-content:center;flex:1;min-height:45px;padding:9px 8px;font-size:14px;gap:7px}.nav-icon{width:18px;height:18px}.nav-active-mark{display:none}aside .sidebar-note,aside footer{display:none}}
+@media(prefers-reduced-motion:reduce){aside nav button:not(.selected):hover{transform:none}}

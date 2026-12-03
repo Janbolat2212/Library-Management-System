@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MangaMori — оқиғаңды таңда</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="library-ui.css">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="mori-ai.css">
+  <link rel="stylesheet" href="hero-carousel.css">
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="themes.css">
+</head>
+<body>
+  <aside>
+    <a class="brand" href="./" aria-label="MangaMori"><span>MangaM<span class="cat-o">o</span>ri</span><small>СЕНІҢ ОҚИҒАЛАР ОРМАНЫҢ</small></a>
+    <div class="nav-caption">КІТАПХАНА</div>
+    <nav id="navigation" aria-label="Негізгі мәзір"></nav>
+    <button id="mori-ai-open" class="mori-ai-launch"><span class="ai-launch-icon" aria-hidden="true">✦</span><span><strong>Мори-тян</strong><small>AI көмекші</small></span><span class="ai-launch-badge" aria-hidden="true">AI</span></button>
+    <div class="sidebar-note"><div class="mascot-badge"><img src="assets/mori-cat.svg" alt="Кітап оқып отырған MangaMori мысығы"><span class="mascot-spark spark-one" aria-hidden="true">✦</span><span class="mascot-spark spark-two" aria-hidden="true">✧</span></div><span class="note-label">MORI BOOK CLUB</span><p>Әр бет —<br>жаңа <em>әлем.</em></p><div class="note-line" aria-hidden="true"></div><small>Манга · Манхва · Маньхуа · Ранобэ</small></div>
+    <footer><span class="footer-label"><span aria-hidden="true">▧</span> ОҚУ ЖОБАСЫ</span></footer>
+  </aside>
+  <main>
+    <div class="mode-bar"><span>Көрсету режимі</span><div class="role-buttons" role="group" aria-label="Рөлді таңдау"><button data-role="reader" aria-pressed="true">Оқырман</button><button data-role="librarian" aria-pressed="false">Кітапханашы</button></div><label id="profile-label">Оқырман: <select id="profile" aria-label="Оқырман профилі"></select></label></div>
+    <header class="hero"><div class="hero-copy"><div class="eyebrow"><span></span> MANGAMORI / LIBRARY</div><h1>Әр бет —<br>жаңа <em>әлем.</em></h1><p id="role-description">Каталог, электрондық оқу және сіздің кітаптарыңыз.</p><button class="hero-cta" data-read="naruto">Naruto · Оқу</button></div><div class="hero-art" aria-hidden="true"><img class="hero-naruto" src="assets/naruto-poster.jpg" alt=""><img class="hero-piece" src="assets/one-piece-poster.png" alt=""><span class="hero-japanese">物語の森</span></div><span class="hero-edition">MANGA · MANHWA · MANHUA · RANOBE</span></header>
+    <section id="stats" class="stats" aria-label="Кітапхана көрсеткіштері"></section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="catalog-panel">
+    <section class="collection-head"><div><span class="red-line"></span><h2>Кітапхана каталогы</h2><p>Манга мен манхва топтамасы.</p></div><button id="add-book" class="primary" hidden>+ Кітап қосу</button></section>
+    <div id="data-tools" class="data-tools" hidden><button id="backup-data" class="secondary">Көшірмені жүктеу</button><label class="secondary">Көшірмеден қалпына келтіру<input id="restore-data" type="file" accept=".json,application/json" hidden></label></div>
+    <section class="toolbar" aria-label="Каталог сүзгілері"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Атауы бойынша іздеу…" aria-label="Атауы бойынша іздеу"></label><div class="filters"><button class="active" data-filter="all" aria-pressed="true">Барлығы</button><button data-filter="Манга" aria-pressed="false">Манга</button><button data-filter="Манхва" aria-pressed="false">Манхва</button><button data-filter="Маньхуа" aria-pressed="false">Маньхуа</button></div></section>
+    <section class="grid" id="catalog" aria-label="Манга каталогы"></section>
+    <p id="empty" hidden>Ештеңе табылмады. Басқа атауды енгізіңіз.</p>
+    <div class="bottom-note"><span>MangaMori — оқиғалар орманы</span><span>Іздеңіз. Оқыңыз. Кітапханаға қайта оралыңыз.</span></div>
+    </section>
+    <section id="loans-panel" hidden><div class="section-heading"><h2 id="loans-title">Менің кітаптарым</h2><label>Сүзгі: <select id="loan-filter"><option value="active">Белсенді берілімдер</option><option value="overdue">Қайтару мерзімі өткен</option><option value="all">Барлық берілімдер</option></select></label></div><div id="loans-list"></div></section>
+    <section id="people-panel" hidden><div class="section-heading"><h2>Оқырмандар</h2></div><form id="reader-form" class="inline-form"><label>Оқырманның аты-жөні<input id="new-reader" required maxlength="100" placeholder="Аты-жөні"></label><button class="primary">Оқырман тіркеу</button></form><div id="people-list"></div></section>
+    <p class="sources">Кейіпкерлер мен шығармаларға құқықтар өз иелеріне тиесілі. <a href="SOURCES.md">Дереккөздер</a></p>
+  </main>
+  <dialog id="details" aria-labelledby="detail-title"><button class="close" aria-label="Жабу">×</button><div id="detail-content"></div></dialog>
+  <dialog id="reader" aria-labelledby="reader-title"><div class="reader-bar"><h2 id="reader-title">Naruto · Оқу</h2><button class="reader-close">Жабу ×</button></div><div id="reader-content"></div></dialog>
+  <dialog id="editor" aria-labelledby="editor-title"><button class="editor-close close" aria-label="Форманы жабу">×</button><h2 id="editor-title">Кітап қосу</h2><form id="book-form" class="form-grid"><input name="id" type="hidden"><label>Атауы<input name="title" required maxlength="100"></label><label>Автор<input name="author" maxlength="100"></label><label>Түрі<select name="type"><option>Манга</option><option>Манхва</option><option>Маньхуа</option><option>Ранобэ</option></select></label><label>Том<input name="volume" type="number" min="1" max="999" required value="1"></label><label class="wide">Жанрлар (үтірмен, ең көбі 4)<input name="genres" maxlength="180" placeholder="Фэнтези, Шытырман оқиға, Экшен"></label><label class="wide">Қысқаша сипаттама<textarea name="description" maxlength="1500" rows="3"></textarea></label><button class="primary wide">Сақтау</button></form></dialog>
+  <dialog id="issue-dialog" aria-labelledby="issue-title"><button class="issue-close close" aria-label="Беру формасын жабу">×</button><h2 id="issue-title">Кітап беру</h2><p id="issue-book"></p><form id="issue-form" class="form-grid"><input name="bookId" type="hidden"><label class="wide">Оқырман<select name="readerId" required></select></label><label class="wide">Қайтару күні<input name="dueDate" type="date" required></label><button class="primary wide">Беруді растау</button></form><p class="reading-note">Бұл әрекет қағаз дананы береді. Электрондық оқу қолжетімділігі өзгермейді.</p></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">Кітапты жою</h2><p id="confirm-text"></p><div class="actions"><button id="confirm-delete" class="primary">Жою</button><button id="cancel-delete" class="secondary">Бас тарту</button></div></dialog>
+  <dialog id="mori-ai" aria-labelledby="mori-ai-title"><div class="ai-header"><img src="assets/mori-cat.svg" alt=""><div><span class="ai-eyebrow">MANGAMORI ASSISTANT</span><h2 id="mori-ai-title">Мори-тян <span>✦</span></h2><p>Саған лайық оқиғаны бірге табайық.</p></div><button id="mori-ai-close" class="ai-close" aria-label="AI көмекшіні жабу">×</button></div><div class="ai-status-row"><span id="ai-connection" role="status">Қосылу тексерілуде…</span><button id="ai-refresh" type="button">Тексеру</button><button id="ai-reset" type="button">Жаңа сұхбат</button></div><div class="ai-body"><div id="ai-messages" role="log" aria-label="Мори-тянмен сұхбат" aria-live="polite"></div><div id="ai-suggestions" class="ai-suggestions"><button type="button">Приключения без романтики</button><button type="button">Серьёзный, но добрый герой</button><button type="button">Қараңғы атмосфералы манхва</button></div><details id="offline-picker"><summary>Каталог</summary><div class="genre-picker-head"><span>Жанры</span><button id="offline-clear" type="button">Сбросить</button></div><div id="offline-genres" class="genre-choices" aria-label="Включить или исключить жанры"></div><div class="catalog-filter-actions"><button id="offline-run" type="button" class="secondary">Показать</button><span id="offline-count" role="status"></span></div></details><div id="ai-results"></div><div id="ai-error" role="alert" hidden></div><details id="ai-setup" hidden><summary>Gemini-ді қалай қосуға болады?</summary><ol><li>Google AI Studio-да тегін жоба мен қолжетімді модельді тексеріңіз. Ақылы тарифке өтпеңіз.</li><li>API кілтін жасаңыз. Кілтті чатқа немесе GitHub-қа жібермеңіз.</li><li>Жоба бумасындағы <strong>Set Gemini key.cmd</strong> файлын іске қосыңыз. Кілтті тек сол жерге енгізіңіз.</li><li>Сол құрал серверді қайта іске қосады. Мұнда «Тексеру» түймесін басыңыз.</li></ol><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio-ны ашу</a></details></div><form id="ai-form"><label for="ai-input">Қандай оқиға іздеп жүрсің?</label><div class="ai-compose"><textarea id="ai-input" rows="2" maxlength="1000" required placeholder="Жанр, кейіпкер, көңіл күй және нені қаламайтыныңды жаз…"></textarea><button id="ai-send" type="submit">Жіберу</button></div><div class="ai-footnote"><span id="ai-turns">Бір сұхбатта 3 хабарламаға дейін</span><span>Каталог сипаттамалары, тегтер мен сұхбат Gemini-ге жіберіледі.</span></div></form></dialog>
+  <script src="catalog-december.js"></script>
+  <script src="catalog-expansion.js"></script>
+  <script src="catalog-metadata.js"></script>
+  <script src="library.js"></script>
+  <script src="remote-library.js"></script>
+  <script src="profile-model.js"></script>
+  <script src="reading-chapters.js"></script>
+  <script src="app.js"></script>
+  <script src="requests.js"></script>
+  <script src="offline-match.js"></script>
+  <script src="mori-ai.js"></script>
+  <script src="hero-carousel.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
